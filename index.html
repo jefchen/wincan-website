@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WINCAN Windows & Doors — Premium Vinyl Windows for Canadian Climates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   WINCAN — Apple-Inspired Premium Website
+   Dark Theme · Fluid Animations · Glass Morphism
+   ═══════════════════════════════════════════════ */
+
+*, *::before, *::after {
+  margin: 0; padding: 0; box-sizing: border-box;
+}
+
+:root {
+  --bg-primary: #1d1d1f;
+  --bg-secondary: #2a2a2c;
+  --bg-tertiary: #333336;
+  --text-primary: #f5f5f7;
+  --text-secondary: #a1a1a6;
+  --text-muted: #6e6e73;
+  --accent: #2997ff;
+  --accent-hover: #0077ed;
+  --accent-glow: rgba(41, 151, 255, 0.3);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-blur: 20px;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-slow: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a { color: var(--accent); text-decoration: none; transition: color 0.3s; }
+a:hover { color: var(--accent-hover); }
+
+img { max-width: 100%; display: block; }
+
+/* ─── NAVIGATION ─── */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0 48px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  background: rgba(29, 29, 31, 0.72);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transition: background 0.5s, box-shadow 0.5s;
+}
+
+.nav.scrolled {
+  background: rgba(29, 29, 31, 0.95);
+  box-shadow: 0 1px 30px rgba(0,0,0,0.3);
+}
+
+.nav-logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+.nav-logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover { color: var(--text-primary); }
+.nav-links a:hover::after { width: 100%; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  border-radius: 980px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: none;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  color: #fff;
+  box-shadow: 0 4px 24px var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1.5px solid var(--glass-border);
+}
+
+.btn-outline:hover {
+  background: var(--glass-bg);
+  border-color: rgba(255,255,255,0.25);
+  color: var(--text-primary);
+}
+
+.btn-sm { padding: 10px 22px; font-size: 0.8rem; }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 8px;
+}
+
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--text-primary);
+  transition: all 0.3s;
+}
+
+/* ─── HERO SECTION ─── */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.1);
+  transition: transform 0.1s;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    rgba(29, 29, 31, 0.6) 0%,
+    rgba(29, 29, 31, 0.3) 40%,
+    rgba(29, 29, 31, 0.7) 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 860px;
+  padding: 0 24px;
+}
+
+.hero-content h1 {
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  margin-bottom: 20px;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 1s 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-content p {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto 36px;
+  font-weight: 400;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 1s 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1s 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  opacity: 0;
+  animation: fadeUp 1s 1.2s ease forwards;
+}
+
+.hero-scroll .mouse {
+  width: 26px;
+  height: 42px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 13px;
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+}
+
+.hero-scroll .mouse .wheel {
+  width: 3px;
+  height: 8px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 2px;
+  animation: scroll-wheel 2s infinite;
+}
+
+@keyframes scroll-wheel {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(12px); }
+}
+
+/* ─── SECTION COMMONS ─── */
+section {
+  padding: 120px 48px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.section-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.section-subtitle {
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  color: var(--text-secondary);
+  max-width: 600px;
+  font-weight: 400;
+}
+
+.text-center { text-align: center; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+
+/* ─── FADE-IN ANIMATION ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+.stagger-4 { transition-delay: 0.4s; }
+
+/* ─── STATS BAR ─── */
+.stats-bar {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 60px 48px;
+  max-width: 100%;
+}
+
+.stats-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  text-align: center;
+}
+
+.stat-item .stat-number {
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.stat-item .stat-label {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ─── PRODUCT CARDS ─── */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.product-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: all var(--transition);
+  cursor: pointer;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+.product-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.15);
+}
+
+.product-card-img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-card:hover .product-card-img {
+  transform: scale(1.05);
+}
+
+.product-card-body {
+  padding: 28px;
+}
+
+.product-card-body h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.product-card-body p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.product-card-link {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap 0.3s;
+}
+
+.product-card:hover .product-card-link { gap: 10px; }
+
+/* ─── TECH SPLIT SECTION ─── */
+.split-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  padding: 120px 48px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.split-section.reverse { direction: rtl; }
+.split-section.reverse > * { direction: ltr; }
+
+.split-image {
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+}
+
+.split-image img {
+  width: 100%;
+  border-radius: var(--radius);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.split-image:hover img { transform: scale(1.03); }
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-top: 36px;
+}
+
+.feature-item {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.feature-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  background: rgba(41, 151, 255, 0.1);
+  border: 1px solid rgba(41, 151, 255, 0.2);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feature-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke: var(--accent);
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.feature-text h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.feature-text p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ─── ENERGY CARDS ─── */
+.energy-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.energy-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 36px;
+ text-align: center;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  transition: all var(--transition);
+}
+
+.energy-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(41, 151, 255, 0.3);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3), 0 0 0 1px rgba(41, 151, 255, 0.1);
+}
+
+.energy-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 20px;
+  background: rgba(41, 151, 255, 0.1);
+  border: 1px solid rgba(41, 151, 255, 0.2);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.energy-icon svg {
+  width: 28px;
+  height: 28px;
+  stroke: var(--accent);
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.energy-card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.energy-card p {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+/* ─── PARALLAX SECTION ─── */
+.parallax-section {
+  position: relative;
+  height: 70vh;
+  min-height: 500px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 0;
+}
+
+.parallax-bg {
+  position: absolute;
+  inset: -20%;
+  z-index: 0;
+}
+
+.parallax-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.parallax-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    rgba(29, 29, 31, 0.65) 0%,
+    rgba(29, 29, 31, 0.4) 50%,
+    rgba(29, 29, 31, 0.65) 100%);
+  z-index: 1;
+}
+
+.parallax-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 700px;
+  padding: 0 24px;
+}
+
+.parallax-content h2 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin-bottom: 16px;
+}
+
+.parallax-content p {
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  color: var(--text-secondary);
+}
+
+/* ─── PATIO DOORS ─── */
+.patio-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.patio-feature {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  padding: 24px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all var(--transition);
+}
+
+.patio-feature:hover {
+  border-color: rgba(41, 151, 255, 0.3);
+  background: rgba(41, 151, 255, 0.05);
+}
+
+.sizes-grid {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.size-badge {
+  background: rgba(41, 151, 255, 0.1);
+  border: 1px solid rgba(41, 151, 255, 0.2);
+  border-radius: 980px;
+  padding: 10px 24px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+  transition: all var(--transition);
+}
+
+.size-badge:hover {
+  background: rgba(41, 151, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+/* ─── PROCESS TIMELINE ─── */
+.process-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin-top: 64px;
+  position: relative;
+}
+
+.process-timeline::before {
+  content: '';
+  position: absolute;
+  top: 40px;
+  left: 12.5%;
+  width: 75%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), rgba(41,151,255,0.1));
+}
+
+.process-step {
+  text-align: center;
+  position: relative;
+}
+
+.process-step-number {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  border: 2px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent);
+  position: relative;
+  z-index: 2;
+  transition: all var(--transition);
+}
+
+.process-step:hover .process-step-number {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 8px 32px var(--accent-glow);
+  transform: scale(1.1);
+}
+
+.process-step h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.process-step p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 250px;
+  margin: 0 auto;
+}
+
+/* ─── TESTIMONIALS ─── */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.testimonial-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 36px;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  transition: all var(--transition);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,255,255,0.15);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.3);
+}
+
+.testimonial-stars {
+  color: #ffd60a;
+  font-size: 1rem;
+  margin-bottom: 16px;
+  letter-spacing: 2px;
+}
+
+.testimonial-quote {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.testimonial-author {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.testimonial-author span {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+/* ─── CTA / CONTACT ─── */
+.cta-section {
+  position: relative;
+  overflow: hidden;
+  padding: 160px 48px;
+  max-width: 100%;
+  text-align: center;
+}
+
+.cta-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.cta-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cta-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(29, 29, 31, 0.85);
+  z-index: 1;
+}
+
+.cta-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.cta-content h2 {
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin-bottom: 16px;
+}
+
+.cta-content p {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+}
+
+.contact-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 600px;
+  margin: 0 auto 48px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+  outline: none;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.contact-form textarea {
+  grid-column: 1 / -1;
+  min-height: 120px;
+  resize: vertical;
+}
+
+.contact-form .btn {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 16px;
+  font-size: 1rem;
+}
+
+.contact-info {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.contact-info-item svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--accent);
+  fill: none;
+  stroke-width: 1.5;
+  flex-shrink: 0;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--glass-border);
+  padding: 60px 48px 40px;
+  max-width: 100%;
+}
+
+.footer-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.footer-logo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.footer-logo span { color: var(--accent); }
+
+.footer-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+.footer-links a {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover { color: var(--text-primary); }
+
+.footer-copy {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  width: 100%;
+  text-align: center;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--glass-border);
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── MOBILE ─── */
+@media (max-width: 1024px) {
+  section, .split-section { padding: 80px 24px; }
+  .split-section { grid-template-columns: 1fr; gap: 40px; }
+  .split-section.reverse { direction: ltr; }
+  .process-timeline { grid-template-columns: repeat(2, 1fr); }
+  .process-timeline::before { display: none; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: rgba(29, 29, 31, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 24px;
+    gap: 20px;
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .hamburger { display: flex; }
+  .hero-content h1 { font-size: 2.4rem; }
+  section, .split-section { padding: 60px 20px; }
+  .process-timeline { grid-template-columns: 1fr; }
+  .products-grid { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .contact-form { grid-template-columns: 1fr; }
+  .contact-info { flex-direction: column; align-items: center; }
+  .stats-bar { padding: 40px 20px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .stat-item .stat-number { font-size: 2.2rem; }
+  footer { padding: 40px 20px 24px; }
+  .footer-inner { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav" id="nav">
+  <div class="nav-logo">WINCAN<span>&</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#products">Windows</a></li>
+    <li><a href="#patio-doors">Patio Doors</a></li>
+    <li><a href="#process">Our Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="btn btn-primary btn-sm">Get a Free Quote</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <img src="assets/images/hero-window.jpg" alt="Premium vinyl windows in a modern home" id="hero-bg-img">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Windows Crafted for<br>Canadian Climates</h1>
+    <p>Premium vinyl windows and doors. Factory direct pricing. 25-year warranty. Serving the GTA for over 20 years.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn btn-primary">Explore Windows</a>
+      <a href="#contact" class="btn btn-outline">Get a Free Quote</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="mouse"><div class="wheel"></div></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-number" data-target="150000">0</div>
+      <div class="stat-label">Windows Installed</div>
+    </div>
+    <div class="stat-item reveal stagger-1">
+      <div class="stat-number" data-target="20">0</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-item reveal stagger-2">
+      <div class="stat-number" data-target="25">0</div>
+      <div class="stat-label">Year Warranty</div>
+    </div>
+    <div class="stat-item reveal stagger-3">
+      <div class="stat-number" data-target="30">0</div>
+      <div class="stat-label">Years Industry Expertise</div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="text-center reveal">
+    <div class="section-eyebrow">The Rhema 4500 Series®</div>
+    <h2 class="section-title">Engineered for Performance</h2>
+    <p class="section-subtitle mx-auto">Our most advanced vinyl window line — designed for beauty, built for Canadian winters.</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card reveal stagger-1">
+      <div style="overflow:hidden">
+        <img src="assets/images/casement-product.jpg" alt="Casement Windows" class="product-card-img">
+      </div>
+      <div class="product-card-body">
+        <h3>Casement Windows</h3>
+        <p>Hinged at the side, opens outward with a crank. Maximum ventilation and an airtight seal for superior energy efficiency.</p>
+        <span class="product-card-link">Learn More <span>→</span></span>
+      </div>
+    </div>
+    <div class="product-card reveal stagger-2">
+      <div style="overflow:hidden">
+        <img src="assets/images/hung-window.jpg" alt="Hung Windows" class="product-card-img">
+      </div>
+      <div class="product-card-body">
+        <h3>Hung Windows</h3>
+        <p>Classic double-hung design with tilt-in sashes for easy cleaning. Traditional elegance meets modern engineering.</p>
+        <span class="product-card-link">Learn More <span>→</span></span>
+      </div>
+    </div>
+    <div class="product-card reveal stagger-3">
+      <div style="overflow:hidden">
+        <img src="assets/images/awning-window.jpg" alt="Awning Windows" class="product-card-img">
+      </div>
+      <div class="product-card-body">
+        <h3>Awning Windows</h3>
+        <p>Hinged at the top, opens outward from the bottom. Lets in fresh air even during rain — perfect for Canadian weather.</p>
+        <span class="product-card-link">Learn More <span>→</span></span>
+      </div>
+    </div>
+    <div class="product-card reveal stagger-4">
+      <div style="overflow:hidden">
+        <img src="assets/images/patio-door.jpg" alt="Slider Windows" class="product-card-img">
+      </div>
+      <div class="product-card-body">
+        <h3>Slider Windows</h3>
+        <p>Smooth horizontal gliding operation. Perfect for wider openings and contemporary aesthetics.</p>
+        <span class="product-card-link">Learn More <span>→</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY DEEP DIVE -->
+<div class="split-section">
+  <div class="split-image reveal-left">
+    <img src="assets/images/cross-section.jpg" alt="Window cross-section showing multi-chamber construction">
+  </div>
+  <div class="reveal-right">
+    <div class="section-eyebrow">Technology</div>
+    <h2 class="section-title">Built to Last.<br>Built to Save.</h2>
+    <p class="section-subtitle">Every component of the Rhema 4500 Series® is precision-engineered for maximum durability and energy performance.</p>
+    <div class="feature-list">
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </div>
+        <div class="feature-text">
+          <h4>Multi-Chamber Frame</h4>
+          <p>Nano uPVC material with multi-chamber construction traps air for superior insulation against extreme temperatures.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="feature-text">
+          <h4>Fusion-Welded Corners</h4>
+          <p>Welded at the molecular level for extreme durability against Canadian winters. No seams, no leaks, no compromise.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="feature-text">
+          <h4>Triple Weather Stripping</h4>
+          <p>Three layers of protection minimize drafts and maximize energy efficiency in every season.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ENERGY EFFICIENCY -->
+<section style="background: linear-gradient(180deg, var(--bg-primary) 0%, #1a1a2e 100%); max-width:100%; padding: 120px 48px;">
+  <div style="max-width:1400px; margin:0 auto;">
+    <div class="text-center reveal">
+      <div class="section-eyebrow">Efficiency</div>
+      <h2 class="section-title">Energy Savings, 24/7</h2>
+      <p class="section-subtitle mx-auto">Advanced glass technology that keeps your home comfortable year-round while reducing your energy bills.</p>
+    </div>
+    <div class="energy-cards">
+      <div class="energy-card reveal stagger-1">
+        <div class="energy-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </div>
+        <h3>Cardinal LoĒ² 272 Glass</h3>
+        <p>Minimizes infrared and UV light. Rejects solar heat in summer, reflects warmth back inside in winter for year-round comfort.</p>
+      </div>
+      <div class="energy-card reveal stagger-2">
+        <div class="energy-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2v6l3-3"/><path d="M12 8L9 5"/><path d="M12 22v-6l3 3"/><path d="M12 16l-3 3"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3>Argon Gas Insulation</h3>
+        <p>Argon gas between double-pane glass acts as a natural insulator, dramatically reducing energy transfer through your windows.</p>
+      </div>
+      <div class="energy-card reveal stagger-3">
+        <div class="energy-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M12 22V12"/><path d="M2 7v10l10 5 10-5V7"/></svg>
+        </div>
+        <h3>ENERGY STAR® Certified</h3>
+        <p>All products meet or exceed Canadian ENERGY STAR standards for energy efficiency. Certified by CSA and NFRC.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIFESTYLE PARALLAX -->
+<div class="parallax-section">
+  <div class="parallax-bg" id="parallax-bg-1">
+    <img src="assets/images/bay-window-interior.jpg" alt="Beautiful living room with premium windows">
+  </div>
+  <div class="parallax-overlay"></div>
+  <div class="parallax-content reveal">
+    <h2>Transform Your Living Space</h2>
+    <p>Premium windows don't just perform better — they make every room feel extraordinary.</p>
+  </div>
+</div>
+
+<!-- PATIO DOORS -->
+<section id="patio-doors">
+  <div class="split-section reverse" style="padding:0; gap:60px;">
+    <div class="split-image reveal-right">
+      <img src="assets/images/patio-door.jpg" alt="Premium vinyl patio door">
+    </div>
+    <div class="reveal-left">
+      <div class="section-eyebrow">Patio Doors</div>
+      <h2 class="section-title">Doors That Open Possibilities</h2>
+      <p class="section-subtitle">From standard 5' to oversize 9' — or custom sized for your space. ENERGY STAR® certified with Cardinal LoĒ-180 glass.</p>
+      <div class="patio-features">
+        <div class="patio-feature">Fusion-Welded</div>
+        <div class="patio-feature">Triple-Point Lock</div>
+        <div class="patio-feature">Built-in Blinds</div>
+        <div class="patio-feature">10°C inside at -30°</div>
+      </div>
+      <div style="margin-top:28px">
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px; font-weight:600;">SIZES AVAILABLE</p>
+        <div class="sizes-grid">
+          <span class="size-badge">5 feet</span>
+          <span class="size-badge">6 feet</span>
+          <span class="size-badge">8 feet</span>
+          <span class="size-badge">9 feet</span>
+          <span class="size-badge">Custom</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="text-center reveal">
+    <div class="section-eyebrow">How It Works</div>
+    <h2 class="section-title">The WINCAN Experience</h2>
+    <p class="section-subtitle mx-auto">A simple, hassle-free replacement journey from first call to final seal.</p>
+  </div>
+  <div class="process-timeline">
+    <div class="process-step reveal stagger-1">
+      <div class="process-step-number">1</div>
+      <h3>Consult</h3>
+      <p>Our in-house product experts help you choose the perfect windows for your home.</p>
+    </div>
+    <div class="process-step reveal stagger-2">
+      <div class="process-step-number">2</div>
+      <h3>Manufacture</h3>
+      <p>Every window is custom made-to-order at our factory for the highest quality.</p>
+    </div>
+    <div class="process-step reveal stagger-3">
+      <div class="process-step-number">3</div>
+      <h3>Install</h3>
+      <p>Dedicated in-house installation teams with 30+ years of experience.</p>
+    </div>
+    <div class="process-step reveal stagger-4">
+      <div class="process-step-number">4</div>
+      <h3>Service</h3>
+      <p>In-house service team for prompt after-installation support. Always.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="text-center reveal">
+    <div class="section-eyebrow">Testimonials</div>
+    <h2 class="section-title">Trusted by Homeowners Across the GTA</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal stagger-1">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-quote">"Justin's quote is reasonable and service is great. They did my window last year. One of the best contractors I've worked with! Win-Can deserve 5 stars. I would recommend to anyone."</p>
+      <div class="testimonial-author">Tina <span>— Markham</span></div>
+    </div>
+    <div class="testimonial-card reveal stagger-2">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-quote">"Contract signed on May 16. Perfect job finished on May 24. They were quick and efficient. All are cleaned and sealed very well. We are very satisfied with the great look and quality."</p>
+      <div class="testimonial-author">Alex <span>— GTA Homeowner</span></div>
+    </div>
+    <div class="testimonial-card reveal stagger-3">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-quote">"Installers were on time, professional and they finished everything in less than a day. If you are looking for good quality windows and doors, this is the place to go."</p>
+      <div class="testimonial-author">Fernando Delgado <span>— Google Review</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<div class="cta-section" id="contact">
+  <div class="cta-bg">
+    <img src="assets/images/aerial-home.jpg" alt="Beautiful home with new windows">
+  </div>
+  <div class="cta-overlay"></div>
+  <div class="cta-content reveal">
+    <h2>Ready to Transform Your Home?</h2>
+    <p>Schedule your free in-home, no-obligation quote today.</p>
+    <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! We will be in touch shortly.');">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Email Address" required>
+      <input type="tel" placeholder="Phone Number">
+      <input type="text" placeholder="City">
+      <textarea placeholder="Tell us about your project..."></textarea>
+      <button type="submit" class="btn btn-primary">Get Your Free Quote</button>
+    </form>
+    <div class="contact-info">
+      <div class="contact-info-item">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        (905) 889-9883
+      </div>
+      <div class="contact-info-item">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        info@wincanwindows.com
+      </div>
+      <div class="contact-info-item">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        30 West Pearce St #2, Richmond Hill, ON
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">WINCAN<span>&</span></div>
+    <ul class="footer-links">
+      <li><a href="#products">Windows</a></li>
+      <li><a href="#patio-doors">Patio Doors</a></li>
+      <li><a href="#process">Our Process</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 WINCAN Windows & Doors. All rights reserved. Serving the Greater Toronto Area for over 20 years.</div>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════
+   WINCAN — Premium Animations & Interactions
+   ═══════════════════════════════════════════════ */
+
+(function() {
+  'use strict';
+
+  // ─── NAV SCROLL EFFECT ───
+  const nav = document.getElementById('nav');
+  let lastScroll = 0;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 50);
+    lastScroll = y;
+  }, { passive: true });
+
+  // ─── MOBILE HAMBURGER ───
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // ─── SMOOTH SCROLL ───
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // ─── INTERSECTION OBSERVER — REVEAL ON SCROLL ───
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+    revealObserver.observe(el);
+  });
+
+  // ─── COUNTER ANIMATION ───
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.target, 10);
+        const duration = 2000;
+        const start = performance.now();
+
+        function format(n) {
+          if (n >= 1000) return n.toLocaleString('en-CA') + '+';
+          return n + '+';
+        }
+
+        function easeOut(t) {
+          return 1 - Math.pow(1 - t, 3);
+        }
+
+        function tick(now) {
+          const elapsed = now - start;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = easeOut(progress);
+          const current = Math.round(eased * target);
+          el.textContent = format(current);
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+
+        requestAnimationFrame(tick);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('[data-target]').forEach(el => {
+    counterObserver.observe(el);
+  });
+
+  // ─── PARALLAX EFFECT ───
+  const parallaxBgs = document.querySelectorAll('.parallax-bg, .hero-bg');
+  let ticking = false;
+
+  function updateParallax() {
+    const scrollY = window.scrollY;
+    parallaxBgs.forEach(bg => {
+      const section = bg.parentElement;
+      const rect = section.getBoundingClientRect();
+      const speed = 0.3;
+      const yOffset = (rect.top + scrollY) * speed - scrollY * speed;
+      bg.style.transform = `translateY(${yOffset}px) scale(1.1)`;
+    });
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(updateParallax);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  // ─── STAGGER CHILDREN IN GRIDS ───
+  const gridObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const children = entry.target.children;
+        Array.from(children).forEach((child, i) => {
+          child.style.transitionDelay = `${i * 0.12}s`;
+          child.classList.add('visible');
+        });
+        gridObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.products-grid, .energy-cards, .process-timeline, .testimonials-grid').forEach(el => {
+    Array.from(el.children).forEach(child => {
+      child.classList.remove('reveal');
+      child.style.opacity = '0';
+      child.style.transform = 'translateY(40px)';
+      child.style.transition = 'opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1)';
+    });
+    gridObserver.observe(el);
+  });
+
+})();
+</script>
+</body>
+</html>
